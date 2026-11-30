@@ -166,9 +166,10 @@
             <!-- Header Kartu Profil -->
             <div class="flex items-center gap-4">
               <div class="w-16 h-16 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center overflow-hidden shrink-0">
-                <!-- Jika ingin memasang foto profil asli: hapus span di bawah dan aktifkan tag img -->
-                <span class="font-extrabold text-xl text-indigo-600 dark:text-indigo-400">NZ</span>
-                <!-- <img src="foto-profil.jpg" alt="Nahdliyah Zahrah" class="w-full h-full object-cover" /> -->
+                <!-- Unggah foto ke GitHub dengan nama "foto-profil.jpg" untuk otomatis mengganti inisial NZ -->
+                <img src="foto-profil.jpg" alt="Nahdliyah Zahrah" class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <span style="display:none;" class="w-full h-full items-center justify-center font-extrabold text-xl text-indigo-600 dark:text-indigo-400">NZ</span>
               </div>
               <div>
                 <h2 class="font-bold text-lg text-slate-900 dark:text-white">Nahdliyah Zahrah</h2>
@@ -676,7 +677,7 @@
         imageFile: 'dashboard-siplah.png',
         fallbackSvg: visuals.siplahStreamlit,
         tools: ['Python', 'PostgreSQL', 'Streamlit', 'Docker', 'Railway', 'Plotly'],
-        problem: 'Data transaksi dan pendaftaran merchant berasal dari beberapa sumber (Google Spreadsheet) dengan format yang belum seragam, sehingga tim membutuhkan satu dashboard terpusat yang mudah dipantau secara berkala.',
+        problem: 'Data transaksi dan pendaftaran merchant berasal dari beberapa sumber (Google Spreadsheet dan PostgreSQL) dengan format yang belum seragam, sehingga tim membutuhkan satu dashboard terpusat yang mudah dipantau secara berkala.',
         process: 'Saya melakukan pembersihan dan penyeragaman format data menggunakan Python (Pandas), lalu menyusun struktur penyimpanan di PostgreSQL. Selanjutnya, saya membangun antarmuka dashboard di Streamlit, membungkusnya dengan Docker, dan melakukan deployment ke Railway.',
         result: 'Dashboard berjalan stabil di Railway dan digunakan tim untuk memantau ringkasan transaksi (Total PO, Total Nominal, PPh 22, PPN, serta pertumbuhan merchant) berdasarkan periode waktu, wilayah, dan metode pembayaran.',
         externalLink: null
@@ -691,7 +692,7 @@
         fallbackSvg: visuals.dokuTableau,
         tools: ['Tableau', 'Python', 'Pandas', 'EDA', 'K-Means'],
         problem: 'Diperlukan evaluasi terhadap performa berbagai program promo dan karakteristik pelanggan untuk mengetahui jenis kampanye serta waktu promosi yang paling efektif mendorong transaksi.',
-        process: 'Saya mengerjakan proyek ini mulai dari pembersihan data, eksplorasi pola transaksi (EDA), hingga pengelompokan segmen pelanggan menggunakan K-Means. Seluruh temuan utama kemudian saya sajikan dalam dashboard interaktif di Tableau.',
+        process: 'Saya mengerjakan proyek ini secara mandiri mulai dari pembersihan data, eksplorasi pola transaksi (EDA), hingga pengelompokan segmen pelanggan menggunakan K-Means. Seluruh temuan utama kemudian saya sajikan dalam dashboard interaktif di Tableau.',
         result: 'Dari 108.594 transaksi (23.207 pelanggan), promo "Ceban" mendominasi volume transaksi (>100 ribu transaksi), sementara "Jempolan" dan "Barokah Ramadan" mencatat tingkat penukaran tertinggi hingga 99%. Aktivitas transaksi memuncak pada hari kerja pukul 09.00–11.00, dan pelanggan terpetakan ke dalam 3 segmen utama sebagai dasar rekomendasi program loyalitas.',
         externalLink: {
           label: 'Buka Dashboard Tableau',
@@ -707,7 +708,7 @@
         imageFile: null,
         fallbackSvg: visuals.recommenderSkripsi,
         tools: ['Python', 'RecBole', 'Sentence Transformer', 'ItemKNN', 'Factorization Machines (FM)', 'DeepFM'],
-        problem: 'Tingginya arus berita di media sosial memicu information overload, sementara interaksi komentar pengguna memiliki tingkat sparsity sebesar (99,41%) yang menyulitkan metode rekomendasi konvensional.',
+        problem: 'Tingginya arus berita di media sosial memicu information overload, sementara interaksi komentar pengguna memiliki tingkat sparsity sangat tinggi (99,41%) yang menyulitkan metode rekomendasi konvensional.',
         process: 'Saya mengolah 12.361 interaksi komentar dari 9.371 pengguna pada 223 unggahan @kompascom sebagai implicit feedback. Untuk model FM dan DeepFM, saya menambahkan fitur kontekstual berupa representasi semantik teks (Sentence Transformer), jumlah likes dan komentar (log & Min-Max scaling), serta jenis unggahan, lalu mengevaluasi ketiganya menggunakan RecBole.',
         result: 'Model berbasis Context-Aware terbukti lebih unggul dibandingkan ItemKNN pada data sparse. Factorization Machines (FM) meraih performa terbaik di seluruh metrik (Recall@20: 0,1828; NDCG@20: 0,0669), mengungguli DeepFM (Recall@20: 0,1575) dan hampir menggandakan capaian ItemKNN (Recall@20: 0,0916).',
         externalLink: null
@@ -894,91 +895,18 @@
     }
 
     // =========================================================
-    // PRATINJAU TRANSKRIP AKADEMIK (OPSIONAL VIA GOOGLE DRIVE)
-    // =========================================================
-    const transcriptData = {
-      title: 'Transkrip Akademik — S1 Sains Data',
-      institution: 'Universitas Negeri Surabaya (UNESA)',
-      period: 'Agustus 2022 – Juli 2026',
-      gpa: 'IPK 3.70 / 4.00',
-      driveUrl: null, // Tempel link Google Drive di sini jika sewaktu-waktu ingin ditampilkan
-      summary: 'Transkrip nilai akademik Program Studi S1 Sains Data, Universitas Negeri Surabaya, mencakup mata kuliah inti Data Mining, Machine Learning, Text Processing, Analisis Multivariat, Basis Data, Kecerdasan Buatan, serta Struktur Data & Algoritma.'
-    };
-
-    function buildTranscriptFallbackCard() {
-      return `
-        <div class="p-6 sm:p-8 bg-gradient-to-br from-slate-50 via-white to-indigo-50/60 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/40 text-left space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
-            <div>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold block">Dokumen Akademik</span>
-              <h4 class="font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">Nahdliyah Zahrah</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">S1 Sains Data • Universitas Negeri Surabaya</p>
-            </div>
-            <span class="font-mono text-sm font-extrabold px-3.5 py-2 rounded-xl bg-indigo-600 text-white shadow-sm">
-              ${transcriptData.gpa}
-            </span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
-              <span class="font-semibold text-slate-800 dark:text-slate-100 block">Analisis &amp; Pemodelan</span>
-              <span class="text-slate-500 dark:text-slate-400 mt-0.5 block">Data Mining, Machine Learning, Pembelajaran Mesin Lanjut, Analisis Multivariat</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60">
-              <span class="font-semibold text-slate-800 dark:text-slate-100 block">Rekayasa Data &amp; NLP</span>
-              <span class="text-slate-500 dark:text-slate-400 mt-0.5 block">Basis Data, Pemrosesan Teks, Kecerdasan Buatan, Struktur Data &amp; Algoritma</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function openTranscriptModal() {
-      const embedUrl = toGoogleDrivePreview(transcriptData.driveUrl);
-      const previewContent = embedUrl
-        ? `<iframe src="${embedUrl}" title="${transcriptData.title}" class="w-full h-80 sm:h-96 bg-slate-100 dark:bg-slate-950" allow="autoplay"></iframe>`
-        : buildTranscriptFallbackCard();
-
-      const driveBtnHtml = transcriptData.driveUrl
-        ? `<a href="${transcriptData.driveUrl}" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">
-             <span>Buka di Google Drive</span>
-             <span>&nearr;</span>
-           </a>`
-        : '';
-
-      modalBody.innerHTML = `
-        <span class="inline-block px-3 py-1 rounded-xl text-xs font-bold bg-violet-500/10 text-violet-600 dark:text-violet-400 mb-3">
-          Pendidikan Tinggi (S1) • ${transcriptData.period}
-        </span>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white pr-8 mb-4 leading-snug">
-          ${transcriptData.title}
-        </h3>
-        <div class="rounded-2xl overflow-hidden mb-5 border border-slate-200 dark:border-slate-800">
-          ${previewContent}
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-sm sm:text-base">
-          <h4 class="font-bold text-slate-900 dark:text-white mb-1">Keterangan Akademik</h4>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${transcriptData.summary}</p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
-            Institusi: <strong class="text-slate-700 dark:text-slate-200">${transcriptData.institution}</strong> (${transcriptData.gpa})
-          </span>
-          <div class="flex flex-wrap items-center gap-2">
-            ${driveBtnHtml}
-          </div>
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // =========================================================
-    // DATA & PRATINJAU SERTIFIKASI (4 SERTIFIKAT VIA GOOGLE DRIVE)
+    // DATA & PRATINJAU SERTIFIKASI (5 SERTIFIKAT VIA GOOGLE DRIVE)
     // =========================================================
     const certificatesData = [
+      {
+        id: 'aws-ai',
+        title: 'AWS Certified AI Practitioner',
+        issuer: 'Amazon Web Services (AWS)',
+        year: 'Nov 2026 – Nov 2029',
+        badge: 'AI & Machine Learning',
+        driveUrl: 'https://drive.google.com/file/d/1la6KXh1IAxnggJG0TVvMZhQtgk6NpxKo/view?usp=sharing',
+        description: 'Memvalidasi pemahaman dasar mengenai Artificial Intelligence (AI), Machine Learning (ML), Generative AI, Foundation Models, serta penerapan dan layanan AI pada AWS, termasuk aspek responsible AI, security, dan governance.'
+      },
       {
         id: 'google-gemini',
         title: 'Gemini Certified Student (University)',
@@ -1076,14 +1004,6 @@
         ? `<iframe src="${embedUrl}" title="${cert.title}" class="w-full h-80 sm:h-96 bg-slate-100 dark:bg-slate-950" allow="autoplay"></iframe>`
         : buildCertificateFallbackCard(cert);
 
-      const driveBtnHtml = cert.driveUrl
-        ? `<a href="${cert.driveUrl}" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors">
-             <span>Buka di Google Drive</span>
-             <span>&nearr;</span>
-           </a>`
-        : '';
-
       modalBody.innerHTML = `
         <span class="inline-block px-3 py-1 rounded-xl text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-3">
           ${cert.issuer} • ${cert.year}
@@ -1102,9 +1022,6 @@
           <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
             Penerbit: <strong class="text-slate-700 dark:text-slate-200">${cert.issuer}</strong>
           </span>
-          <div class="flex flex-wrap items-center gap-2">
-            ${driveBtnHtml}
-          </div>
         </div>
       `;
 
